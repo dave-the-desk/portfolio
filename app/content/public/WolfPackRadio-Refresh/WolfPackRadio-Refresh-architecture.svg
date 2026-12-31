@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" role="img" aria-labelledby="title desc">
+  <title id="title">Wolf Pack Radio Refresh architecture</title>
+  <desc id="desc">A browser request reaches WordPress, which resolves the route and supplies a PHP document shell with Vite assets. React reads WordPress REST content and keeps a single Radio.co audio player mounted during eligible navigation. PHP event discovery ingests external sources and exposes normalized events through WordPress. ASUN controls installation and release. The source repository remains private and publication is paused.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L9 5 L0 10" fill="none" stroke="#8bf0bd"/></marker>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; fill: #edf8ef; }
+      .heading { font-size: 22px; font-weight: 700; }
+      .body { font-size: 17px; fill: #c1d9cc; }
+      .label { font-size: 15px; fill: #8bf0bd; }
+      .card { fill: #10281f; stroke: #579476; stroke-width: 2; }
+      .flow { fill: none; stroke: #8bf0bd; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="850" rx="20" fill="#081711"/>
+  <text x="40" y="48" class="label">WOLFPACKRADIO-REFRESH / SOURCE ARCHITECTURE</text>
+  <text x="40" y="94" font-size="34" font-weight="700">WordPress content, persistent radio</text>
+  <text x="40" y="129" class="body">One public host · React in the theme shell · ASUN release ownership</text>
+  <g transform="translate(40 180)">
+    <rect width="330" height="180" rx="12" class="card"/>
+    <text x="20" y="36" class="heading">Browser request</text>
+    <text x="20" y="76" class="body">Direct routes and refresh</text>
+    <text x="20" y="106" class="body">Native navigation fallbacks</text>
+    <text x="20" y="145" class="label">Initial HTTP request →</text>
+  </g>
+  <path d="M370 270 H430" class="flow"/>
+  <g transform="translate(435 180)">
+    <rect width="330" height="180" rx="12" class="card"/>
+    <text x="20" y="36" class="heading">WordPress + PHP theme</text>
+    <text x="20" y="76" class="body">URLs, status, content, roles</text>
+    <text x="20" y="106" class="body">Shell and route bootstrap</text>
+    <text x="20" y="145" class="body">Vite manifest → JS / CSS</text>
+  </g>
+  <path d="M765 270 H825" class="flow"/>
+  <g transform="translate(830 180)">
+    <rect width="330" height="180" rx="12" class="card"/>
+    <text x="20" y="36" class="heading">Persistent React shell</text>
+    <text x="20" y="76" class="body">Router + content adapters</text>
+    <text x="20" y="106" class="body">Presentation views</text>
+    <text x="20" y="145" class="body">Eligible History navigation</text>
+  </g>
+  <path d="M600 360 V435" class="flow"/>
+  <g transform="translate(435 440)">
+    <rect width="330" height="170" rx="12" class="card"/>
+    <text x="20" y="36" class="heading">WordPress REST</text>
+    <text x="20" y="76" class="body">Posts, pages, show records</text>
+    <text x="20" y="106" class="body">Normalized public events</text>
+    <text x="20" y="141" class="label">Content → React adapters</text>
+  </g>
+  <path d="M765 525 H795 V390 H995 V360" class="flow"/>
+  <path d="M995 360 V435" class="flow"/>
+  <g transform="translate(830 440)">
+    <rect width="330" height="170" rx="12" class="card"/>
+    <text x="20" y="36" class="heading">Live player + schedule</text>
+    <text x="20" y="76" class="body">One retained audio element</text>
+    <text x="20" y="106" class="body">Radio.co stream / metadata</text>
+    <text x="20" y="141" class="body">Playback + reconnect state</text>
+  </g>
+  <g transform="translate(40 440)">
+    <rect width="330" height="170" rx="12" class="card"/>
+    <text x="20" y="36" class="heading">PHP event discovery</text>
+    <text x="20" y="76" class="body">Server-side source adapters</text>
+    <text x="20" y="106" class="body">Scheduled ingestion</text>
+    <text x="20" y="141" class="body">Private WordPress records</text>
+  </g>
+  <path d="M370 525 H430" class="flow"/>
+  <rect x="40" y="660" width="1120" height="85" rx="12" class="card"/>
+  <text x="60" y="693" class="label">DEPLOYMENT BOUNDARY</text>
+  <text x="60" y="725" class="body">Vite build → theme assets → ASUN installation, staging review, and production approval</text>
+  <text x="40" y="791" class="body">Origin: PROJECTS/WolfPackRadio-Refresh/ · Existing ASUN-Tech repository retained</text>
+  <text x="40" y="825" class="label">Source description only · Private repository · Public publication paused</text>
+</svg>

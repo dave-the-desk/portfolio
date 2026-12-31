@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local browser sessions, reports, and credentials
+.playwright-mcp/
+playwright-report/
+test-results/
+*.key
+*.p12
+*.pfx

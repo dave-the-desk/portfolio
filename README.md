@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# THIS WEBSITE
 
-## Getting Started
+My personal portfolio, built with Next.js, React, and TypeScript. It brings together project articles, work experience, technology lists, and repository language statistics in a design inspired by vintage hi-fi equipment.
 
-First, run the development server:
+Public repository: https://github.com/dave-the-desk/portfolio
 
-```bash
+## Origin and history
+
+This website originated in `PROJECTS/portWeb/portfolio/`, starting with Create Next App. The public repository and local folder are named `portfolio`; the project title on the site is **THIS WEBSITE**. The original Git history is retained. No local directory move is needed because the existing folder already has the selected name.
+
+The [original starter README](docs/history/create-next-app-README.md) is preserved and labeled as a historical artifact. Unused starter SVGs in `public/` and the original scaffold commit are historical artifacts too. Existing project articles and diagrams are retained; dated reports, earlier publication notes, and linked external repositories describe their respective projects and are not fresh validation of those systems.
+
+## Run locally
+
+Use Node.js 20.9 or newer and npm:
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. `npm run build` builds the site; `npm start` serves the production build. Publication of the source does not deploy the website.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content and architecture
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `app/lib/project.ts`: project catalog, repository links, technologies, and declared languages.
+- `app/lib/jobs.ts`: experience catalog.
+- `app/content/public/`: Markdown articles and their local assets.
+- `app/components/`: shared cards, panels, Markdown renderer, and language display.
+- `app/pages/`: homepage, project pages, and experience pages.
+- `app/project-assets/` and `app/job-assets/`: validated local image routes.
 
-## Learn More
+[Read the website article](app/content/public/portfolio/portfolio.md) or [open its architecture diagram](app/content/public/portfolio/portfolio-architecture.svg).
 
-To learn more about Next.js, take a look at the following resources:
+GitHub's languages endpoint reports source-byte counts. The website calculates percentages from those counts and labels declared languages absent from the response as **Used**. `.gitattributes` includes authored SVG assets and Mermaid diagram sources in GitHub's statistics, alongside TypeScript, JavaScript, and CSS. Markdown articles are prose content, rather than implementation languages.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Checks
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+node --test tests/*.test.mjs
+npx tsc --noEmit
+npx eslint app/lib/project.ts tests/github-languages.test.mjs tests/obsidian-finance-ledger.test.mjs
+```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Local environment files, dependency directories, Next.js output, browser sessions, test reports, caches, private key files, and generated TypeScript data are excluded from version control. Keep credentials outside the source tree. Existing local files are not removed by these exclusions.

@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">AI Workout Tracker architecture</title>
+  <desc id="desc">Two flows share Firebase identity. The Ionic and Angular application calls authenticated Firebase functions, which use OpenAI for structured chat and save canonical workout events in Firestore. Firestore creation triggers asynchronously derive statistics, summaries, and estimator logs. Separately, client-side MediaPipe analysis uploads recordings, overlays, and pose JSON to Cloud Storage and links assets with trainer-client metadata in Firestore. Capacitor connects the web app to native iOS; a SwiftUI watch app is also retained in the repository.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#176044"/></marker></defs>
+  <rect width="1000" height="760" rx="20" fill="#f4f8f5"/>
+  <g font-family="system-ui, sans-serif" fill="#132e25">
+    <text x="40" y="49" font-size="27" font-weight="700">AI Workout Tracker</text>
+    <text x="40" y="79" font-size="16">Canonical workout events and a separate client-side media flow</text>
+    <g fill="#fff" stroke="#176044" stroke-width="2">
+      <rect x="40" y="110" width="920" height="64" rx="10"/>
+      <rect x="40" y="215" width="260" height="105" rx="10"/>
+      <rect x="370" y="215" width="260" height="105" rx="10"/>
+      <rect x="700" y="215" width="260" height="105" rx="10"/>
+      <rect x="370" y="390" width="260" height="100" rx="10"/>
+      <rect x="700" y="390" width="260" height="100" rx="10"/>
+      <rect x="40" y="550" width="260" height="100" rx="10"/>
+      <rect x="370" y="550" width="260" height="100" rx="10"/>
+      <rect x="700" y="550" width="260" height="100" rx="10"/>
+    </g>
+    <g font-size="16" text-anchor="middle">
+      <text x="500" y="137" font-weight="700">Firebase Authentication · identity across application operations</text>
+      <text x="500" y="160">Ionic / Angular web app · Capacitor iOS bridge · SwiftUI watch source</text>
+      <text x="170" y="246" font-weight="700">Workout workflow</text>
+      <text x="170" y="272">Conversation and session state</text>
+      <text x="170" y="298">Shared TypeScript contracts</text>
+      <text x="500" y="246" font-weight="700">Firebase Functions</text>
+      <text x="500" y="272">workoutChat</text>
+      <text x="500" y="298">completeWorkoutEvent</text>
+      <text x="830" y="246" font-weight="700">OpenAI API</text>
+      <text x="830" y="272">Structured workout chat</text>
+      <text x="830" y="298">Draft data before completion</text>
+      <text x="500" y="420" font-weight="700">Firestore canonical event</text>
+      <text x="500" y="447">users/{uid}/workoutEvents</text>
+      <text x="500" y="474">Save acknowledged here</text>
+      <text x="830" y="420" font-weight="700">Creation trigger</text>
+      <text x="830" y="447">Statistics and summaries</text>
+      <text x="830" y="474">Estimator logs · async updates</text>
+      <text x="170" y="580" font-weight="700">Client MediaPipe analysis</text>
+      <text x="170" y="607">Landmarks and joint angles</text>
+      <text x="170" y="633">Compress and render overlay</text>
+      <text x="500" y="580" font-weight="700">Cloud Storage</text>
+      <text x="500" y="607">Recording · overlay</text>
+      <text x="500" y="633">Landmark / joint-angle JSON</text>
+      <text x="830" y="580" font-weight="700">Firestore analysis record</text>
+      <text x="830" y="607">Trainer / client association</text>
+      <text x="830" y="633">Asset references and status</text>
+    </g>
+    <g fill="none" stroke="#176044" stroke-width="2.5" marker-end="url(#arrow)">
+      <path d="M300 268H360"/><path d="M630 268H690"/>
+      <path d="M500 320V380"/><path d="M630 440H690"/>
+      <path d="M170 320V540"/><path d="M300 600H360"/>
+      <path d="M630 600H690"/>
+    </g>
+    <text x="516" y="356" font-size="15">persist</text>
+    <text x="184" y="446" font-size="15">media path</text>
+    <text x="40" y="700" font-size="16">Arrows show logical flow; Storage objects and Firestore records are separate resources.</text>
+    <text x="40" y="728" font-size="16">Source snapshot: 7261500 · Current implementation, not a pre-internship feature timeline.</text>
+  </g>
+</svg>

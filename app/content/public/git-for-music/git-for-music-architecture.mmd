@@ -1,0 +1,27 @@
+%% Source: git-for-music/docs/architecture/codebase-architecture.md — System View
+flowchart LR
+  Browser[Browser / React UI]
+  App[Next.js app in src/app]
+  Pages[src/app/pages/*<br/>page modules and route-local UI]
+  Api[src/app/api/*<br/>route handlers]
+  DawClient[DemoDawClient<br/>client orchestrator]
+  DawState[src/app/lib/daw<br/>engine + state + utils]
+  ServerPkg[packages/server<br/>auth, DAW server, processing]
+  Db[packages/db<br/>Prisma client + schema]
+  Shared[packages/shared<br/>shared types and storage helpers]
+  Postgres[(Postgres)]
+  Minio[(MinIO object storage)]
+
+  Browser --> App
+  App --> Pages
+  App --> Api
+  Pages --> DawClient
+  DawClient --> DawState
+  Pages --> ServerPkg
+  Api --> ServerPkg
+  ServerPkg --> Db
+  Db --> Postgres
+  ServerPkg --> Minio
+  ServerPkg --> Shared
+  Pages --> Shared
+  Api --> Shared

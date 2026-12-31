@@ -1,0 +1,3 @@
+# Include authored diagram sources and SVG assets in repository language statistics.
+*.svg linguist-detectable=true
+*.mmd linguist-language=Mermaid linguist-detectable=true

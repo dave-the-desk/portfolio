@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="820" viewBox="0 0 1320 820" role="img" aria-labelledby="title desc">
+  <title id="title">Obsidian Finance Ledger — local data flow</title>
+  <desc id="desc">Obsidian Mobile on iPhone is the only device allowed to write. Receipt capture uses local bundled OCR and requires review. TypeScript services validate and serialize writes to the authoritative SQLite database. Dashboard, budget, analytics, and payoff views derive from that database. Mac and desktop Obsidian are read-only.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#19372f" stroke-width="1"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L9 5L0 10" fill="none" stroke="#8bf0bd" stroke-width="1.5"/></marker>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .label { fill: #8bf0bd; font-size: 14px; letter-spacing: 2px; }
+      .heading { fill: #edf8ef; font-size: 22px; font-weight: 700; }
+      .body { fill: #c1d9cc; font-size: 16px; }
+      .small { fill: #a5c5b3; font-size: 14px; }
+      .card { fill: #10281f; stroke: #3e7157; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #8bf0bd; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1320" height="820" rx="24" fill="#081711"/>
+  <rect width="1320" height="820" rx="24" fill="url(#grid)" opacity=".55"/>
+  <text x="48" y="58" class="label">OBSIDIAN FINANCE LEDGER / LOCAL DATA FLOW</text>
+  <text x="48" y="108" fill="#edf8ef" font-size="36" font-weight="700">Record locally. Review before saving.</text>
+  <text x="48" y="144" class="body">Obsidian plugin · TypeScript services · SQLite · bundled OCR</text>
+
+  <g transform="translate(48 202)">
+    <rect width="270" height="224" rx="14" class="card"/>
+    <text x="20" y="34" class="label">01 / INPUT</text>
+    <text x="20" y="77" class="heading">Obsidian Mobile</text>
+    <text x="20" y="111" class="body">iPhone is the writer</text>
+    <text x="20" y="146" class="body">Receipt scan or manual entry</text>
+    <text x="20" y="179" class="small">OCR assets run locally</text>
+    <text x="20" y="205" class="small">No automatic OCR save</text>
+  </g>
+  <path d="M320 314H364" class="flow"/>
+  <g transform="translate(372 202)">
+    <rect width="270" height="224" rx="14" class="card"/>
+    <text x="20" y="34" class="label">02 / REVIEW</text>
+    <text x="20" y="77" class="heading">Validated services</text>
+    <text x="20" y="111" class="body">Review receipt details</text>
+    <text x="20" y="146" class="body">Recalculate item totals</text>
+    <text x="20" y="179" class="small">Normalize and validate input</text>
+    <text x="20" y="205" class="small">Serialize database writes</text>
+  </g>
+  <path d="M644 314H688" class="flow"/>
+  <g transform="translate(696 202)">
+    <rect width="270" height="224" rx="14" fill="#163325" stroke="#8bf0bd" stroke-width="2"/>
+    <text x="20" y="34" class="label">03 / AUTHORITY</text>
+    <text x="20" y="77" class="heading">finances.sqlite</text>
+    <text x="20" y="111" class="body">Ledger + account records</text>
+    <text x="20" y="146" class="body">Plans + reconciliation</text>
+    <text x="20" y="179" class="small">Money stored as integer cents</text>
+    <text x="20" y="205" class="small">Verified replacement / recovery</text>
+  </g>
+  <path d="M968 314H1012" class="flow"/>
+  <g transform="translate(1020 202)">
+    <rect width="252" height="224" rx="14" class="card"/>
+    <text x="20" y="34" class="label">04 / DERIVED</text>
+    <text x="20" y="77" class="heading">Review surfaces</text>
+    <text x="20" y="111" class="body">Dashboard + transactions</text>
+    <text x="20" y="146" class="body">Budgets + analytics</text>
+    <text x="20" y="179" class="small">Payoff forecast + alerts</text>
+    <text x="20" y="205" class="small">Reports are not authoritative</text>
+  </g>
+
+  <g transform="translate(48 486)">
+    <rect width="570" height="220" rx="14" class="card"/>
+    <text x="22" y="38" class="label">ACCOUNTING SEMANTICS</text>
+    <text x="22" y="82" class="heading">Keep money movement distinct</text>
+    <text x="22" y="120" class="body">Expense = purchase or consumption</text>
+    <text x="22" y="152" class="body">Income = money received</text>
+    <text x="22" y="184" class="body">Transfer = movement between accounts</text>
+    <text x="22" y="210" class="small">A card payment does not become a second expense.</text>
+  </g>
+  <g transform="translate(646 486)">
+    <rect width="626" height="220" rx="14" class="card"/>
+    <text x="22" y="38" class="label">DEVICE BOUNDARY</text>
+    <text x="22" y="82" class="heading">One writer, read-only companions</text>
+    <text x="22" y="120" class="body">iPhone / Obsidian Mobile: financial writes</text>
+    <text x="22" y="152" class="body">Mac and desktop Obsidian: read-only</text>
+    <text x="22" y="184" class="small">Receipt images and OCR variants stay temporary.</text>
+    <text x="22" y="210" class="small">Device checks in project docs are dated 2026-08-13.</text>
+  </g>
+  <path d="M48 748H1272" stroke="#3e7157"/>
+  <text x="48" y="784" class="small">Personal ledger and planning tool · no bank synchronization or external financial endpoint</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="920" viewBox="0 0 1440 920" role="img" aria-labelledby="title desc">
+  <title id="title">Financial Data Project — collection to evidence</title>
+  <desc id="desc">Providers feed bounded Python adapters and shared validation contracts. A writer verifies raw bytes in a private filesystem archive before committing facts, provenance and checkpoints together in PostgreSQL. A read-only CLI queries PostgreSQL. The archive and database are separate resources, so a failed transaction may leave an archive-only orphan.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M 32 0 L 0 0 0 32" fill="none" stroke="#19372f" stroke-width="1"/></pattern>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M 0 0 L 9 5 L 0 10" fill="none" stroke="#8bf0bd" stroke-width="1.5"/></marker>
+    <style>
+      text { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+      .label { fill: #8bf0bd; font-size: 14px; letter-spacing: 2px; }
+      .heading { fill: #edf8ef; font-size: 23px; font-weight: 700; }
+      .body { fill: #c1d9cc; font-size: 17px; }
+      .small { fill: #a5c5b3; font-size: 15px; }
+      .card { fill: #10281f; stroke: #3e7157; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #8bf0bd; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1440" height="920" rx="24" fill="#081711"/>
+  <rect width="1440" height="920" rx="24" fill="url(#grid)" opacity=".55"/>
+  <text x="52" y="59" class="label">FINICIAL-DATA-PROJECT / SYSTEM ARCHITECTURE</text>
+  <text x="52" y="108" fill="#edf8ef" font-size="38" font-weight="700">From provider response to traceable research</text>
+  <text x="52" y="145" class="body">Python collection service · PostgreSQL 17 · Docker Compose · Read-only CLI</text>
+  <g transform="translate(52 182)">
+    <rect width="242" height="48" rx="9" class="card"/><text x="18" y="30" class="body">37 dataset entries</text>
+    <rect x="260" width="246" height="48" rx="9" class="card"/><text x="278" y="30" class="body">26 relational tables</text>
+    <rect x="524" width="296" height="48" rx="9" class="card"/><text x="542" y="30" class="body">Exact numeric values</text>
+  </g>
+  <g transform="translate(52 286)">
+    <rect width="294" height="220" rx="14" class="card"/>
+    <text x="22" y="33" class="label">01 / PROVIDERS</text>
+    <text x="22" y="75" class="heading">Research data</text>
+    <text x="22" y="112" class="body">Treasury · ECB · CFTC</text>
+    <text x="22" y="142" class="body">BLS · World Bank</text>
+    <text x="22" y="172" class="body">SEC · Alpaca · others</text>
+    <text x="22" y="201" class="small">Configuration / access gates</text>
+  </g>
+  <path d="M 347 394 H 391" class="flow"/>
+  <g transform="translate(398 286)">
+    <rect width="294" height="220" rx="14" class="card"/>
+    <text x="22" y="33" class="label">02 / COLLECTION</text>
+    <text x="22" y="75" class="heading">Bounded adapters</text>
+    <text x="22" y="112" class="body">Cadence + session gates</text>
+    <text x="22" y="142" class="body">Fetch + normalize</text>
+    <text x="22" y="172" class="body">Shared typed contracts</text>
+    <text x="22" y="201" class="small">Validate before persistence</text>
+  </g>
+  <path d="M 693 394 H 737" class="flow"/>
+  <g transform="translate(744 286)">
+    <rect width="294" height="220" rx="14" class="card"/>
+    <text x="22" y="33" class="label">03 / WRITE BOUNDARY</text>
+    <text x="22" y="75" class="heading">Verified writer</text>
+    <text x="22" y="112" class="body">Archive response bytes</text>
+    <text x="22" y="142" class="body">Verify digest + length</text>
+    <text x="22" y="172" class="body">Commit facts + evidence</text>
+    <text x="22" y="201" class="small">Advance only complete work</text>
+  </g>
+  <path d="M 1039 394 H 1083" class="flow"/>
+  <g transform="translate(1090 286)">
+    <rect width="298" height="220" rx="14" class="card"/>
+    <text x="22" y="33" class="label">04 / DATABASE</text>
+    <text x="22" y="75" class="heading">PostgreSQL</text>
+    <text x="22" y="112" class="body">Normalized facts</text>
+    <text x="22" y="142" class="body">Runs + raw provenance</text>
+    <text x="22" y="172" class="body">Checkpoints + quarantine</text>
+    <text x="22" y="201" class="small">One database transaction</text>
+  </g>
+  <path d="M 891 507 V 568" class="flow"/>
+  <g transform="translate(744 576)">
+    <rect width="294" height="150" rx="14" class="card"/>
+    <text x="22" y="33" class="label">PRIVATE RAW ARCHIVE</text>
+    <text x="22" y="74" class="heading">Original bytes</text>
+    <text x="22" y="110" class="body">Content-addressed files</text>
+    <text x="22" y="137" class="small">SHA-256 + readback checks</text>
+  </g>
+  <path d="M 1239 507 V 568" class="flow"/>
+  <g transform="translate(1090 576)">
+    <rect width="298" height="150" rx="14" class="card"/>
+    <text x="22" y="33" class="label">READ-ONLY QUERY CLI</text>
+    <text x="22" y="74" class="heading">Inspect + explain</text>
+    <text x="22" y="110" class="body">Fixed SQL · bounded rows</text>
+    <text x="22" y="137" class="small">Rates / FX / holdings / more</text>
+  </g>
+  <g transform="translate(52 576)">
+    <rect width="640" height="150" rx="14" fill="#152b20" stroke="#3e7157"/>
+    <text x="22" y="33" class="label">INTEGRITY CONTRACT</text>
+    <text x="22" y="70" class="body">Failed work does not advance checkpoints.</text>
+    <text x="22" y="102" class="body">Identical replays preserve response provenance.</text>
+    <text x="22" y="132" class="small">Archive and DB are separate; archive-only orphans can remain.</text>
+  </g>
+  <path d="M 52 778 H 1388" stroke="#3e7157"/>
+  <text x="52" y="814" class="label">PROJECT LINEAGE</text>
+  <text x="52" y="848" class="body">PROJECTS/bloomberg-terminal/ → CS457-Final-Submission → finicial-data-project</text>
+  <text x="52" y="883" class="small">Standalone collection + database snapshot. Broader terminal UI and continuous coverage are outside this implementation.</text>
+</svg>

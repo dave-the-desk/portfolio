@@ -1,26 +1,782 @@
 @import "tailwindcss";
 
+/* Theme and base typography. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #1c1d1b;
+  --foreground: #fff8ed;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Repeating texture covers the viewport and continues with page content. */
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--background) url("/wood-charcoal-horizontal.webp") repeat 0 0 / 768px 768px;
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* Shared aluminum finish for panel surfaces. */
+.brushed-aluminum {
+  background: linear-gradient(
+    135deg,
+    #969696,
+    #cecece 35%,
+    #a8a8a8 65%,
+    #bcbcbc
+  );
+  border: 1px solid #999;
+}
+
+/* Homepage panel spacing, headings, and the default project grid. */
+.projects-panel,
+.inspiration-panel {
+  padding: clamp(16px, 3vw, 32px);
+}
+
+.projects-panel-title {
+  color: #353535;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Clickable card screens; the outer link also controls keyboard-focus effects. */
+.project-card-link {
+  display: block;
+  text-decoration: none;
+}
+
+.project-display {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 16px;
+  padding: 24px;
+
+  background: radial-gradient(
+    ellipse at center,
+    #101e19,
+    #050807
+  );
+
+  border: 3px solid #454545;
+  border-radius: 3px;
+
+  color: #9fffd3;
+
+  box-shadow: inset 0 3px 15px #000;
+
+  transition:
+    box-shadow 250ms ease,
+    border-color 250ms ease,
+    text-shadow 250ms ease;
+}
+
+.project-card-link:hover .project-display,
+.project-card-link:focus-visible .project-display {
+  border-color: #9fffd3;
+
+  box-shadow:
+    0 0 8px #63ffb680,
+    0 0 24px #63ffb650,
+    0 0 45px #63ffb625,
+    inset 0 0 30px #63ffb615,
+    inset 0 3px 15px #000;
+
+  text-shadow:
+    0 0 4px #63ffb680,
+    0 0 10px #63ffb640;
+}
+
+/* The glow overlay must not intercept card clicks. */
+.project-display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #63ffb615, transparent 80%);
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+
+.project-card-link:hover .project-display::after,
+.project-card-link:focus-visible .project-display::after {
+  opacity: 1;
+}
+
+/* Shared card copy, links, and technology badges. */
+.card-display-description {
+  line-height: 1.4;
+  color: #b2dfce;
+
+  border-top: 1px solid #315846;
+  padding-top: 10px;
+}
+
+.card-display-link {
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin-top: auto;
+  padding-top: 1.5px;
+}
+
+.card-display-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+
+  border-top: 1px solid #315846;
+  padding-top: 10px;
+}
+
+.card-display-technologies span {
+  padding: 2px 6px;
+  border: 1px solid #315846;
+
+  font-size: 0.75rem;
+  line-height: 1.2;
+  letter-spacing: 0.5px;
+
+  color: #9fffd3;
+  text-transform: uppercase;
+}
+
+/* Invert monochrome artwork, then tint it against the green preview surface. */
+.project-preview {
+  background: #9fffd3;
+  border: 1px solid #315846;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.project-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+
+  background: white;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: multiply;
+  transition: filter 250ms ease;
+}
+
+.project-card-link:hover .project-preview img,
+.project-card-link:focus-visible .project-preview img {
+  filter: grayscale(1) invert(1) brightness(1.4);
+}
+
+/* Job-card header layout, title, and company-logo sizing. */
+.job-card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-display-title {
+  min-width: 0;
+  font-size: 2rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.job-logo {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 128px;
+}
+
+.job-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.job-company-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.job-company-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  height: 44px;
+  padding: 8px 12px;
+
+  background: #0a120e;
+  border: 2px solid #454545;
+  border-radius: 3px;
+
+  color: #9fffd3;
+  font-family: "VT323", monospace;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  text-decoration: none;
+
+  text-shadow: 0 0 6px #63ffb680;
+  transition: box-shadow 200ms ease;
+}
+
+.job-company-links img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  flex-shrink: 0;
+
+  filter:
+    grayscale(1)
+    sepia(1)
+    saturate(5)
+    hue-rotate(90deg)
+    drop-shadow(0 0 4px #63ffb680);
+
+  mix-blend-mode: screen;
+}
+
+.job-company-links svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.job-company-links a:hover,
+.job-company-links a:focus-visible {
+  border-color: #9fffd3;
+  box-shadow:
+    0 0 12px #63ffb680,
+    inset 0 0 8px #63ffb630;
+}
+
+/* Biography Markdown typography. */
+.biography {
+  color: #000;
+  text-align: center;
+}
+
+.biography h1 {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.biography p {
+  line-height: 1.75;
+}
+
+.bio-contact-links {
+  justify-content: center;
+}
+
+/* Keep these shared defaults here to preserve padding and text-color precedence. */
+.instrument-panel {
+  padding: 14px;
+  border-radius: 4px;
+  color: #171717;
+
+  box-shadow:
+    inset 0 1px 0 #ffffff80,
+    0 3px 6px #00000040;
+}
+
+/* Shared typography: Article, Position & Skills, Repository Languages, Technology Stack. */
+.vfd-copy {
+  --screen-green: #9fffd3;
+  --screen-copy: #b2dfce;
+  --screen-line: #315846;
+  font-family: var(--font-vfd), monospace;
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--screen-copy);
+  overflow-wrap: anywhere;
+  text-shadow: 0 0 3px #63ffb630;
+}
+
+.vfd-copy :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.5em 0 0.45em;
+  color: var(--screen-green);
+  font-family: inherit;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: 0 0 7px #63ffb650;
+}
+
+.vfd-copy h1 {
+  font-size: clamp(2rem, 3.2vw, 2.7rem);
+}
+
+.vfd-copy h2 {
+  font-size: clamp(1.75rem, 2.7vw, 2.3rem);
+}
+
+.vfd-copy :is(h3, h4, h5, h6) {
+  font-size: 1.45rem;
+}
+
+.instrument-label {
+  color: #353535;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+/* Inset fluorescent displays and technology icons. */
+.vfd-display {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+
+  background: radial-gradient(
+    ellipse at center,
+    #101e19 0%,
+    #050807 100%
+  );
+
+  border: 3px solid #454545;
+  border-radius: 3px;
+
+  box-shadow:
+    inset 0 3px 12px #000,
+    0 1px 0 #ffffff60;
+}
+
+.vfd-technology {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  color: inherit;
+}
+
+.vfd-icon {
+  width: 36px;
+  height: 36px;
+
+  filter:
+    drop-shadow(0 0 3px #63ffb6aa)
+    drop-shadow(0 0 8px #63ffb640);
+
+  transition: filter 200ms ease;
+}
+
+.vfd-technology:hover .vfd-icon {
+  filter:
+    drop-shadow(0 0 5px #63ffb6)
+    drop-shadow(0 0 12px #63ffb680);
+}
+
+/* Repository language rows and aligned percentages. */
+.vfd-languages {
+  flex-direction: column;
+  gap: 14px;
+}
+
+.vfd-language-row {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr) 60px;
+  align-items: center;
+  gap: 12px;
+}
+
+.vfd-percentage {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Article layout, Markdown elements, and math. */
+.article-vfd {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(12px, 2.4vw, 24px);
+}
+
+.article-vfd .vfd-doc-screen {
+  display: flow-root;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: clamp(18px, 4vw, 44px);
+  background: radial-gradient(ellipse at 50% 25%, #101e19, #060b09 75%, #050807);
+  border: 3px solid #454545;
+  border-radius: 3px;
+  box-shadow: inset 0 3px 18px #000, 0 1px 0 #ffffff60;
+}
+
+.article-vfd .vfd-doc-screen h2 {
+  clear: both;
+}
+
+.article-vfd .vfd-doc-screen h2:not(:first-child) {
+  border-top: 1px solid var(--screen-line);
+  padding-top: 0.85em;
+}
+
+.article-vfd .vfd-doc-screen > :first-child {
+  margin-top: 0;
+}
+
+.article-vfd .vfd-doc-screen > :last-child {
+  margin-bottom: 0;
+}
+
+.article-vfd .vfd-doc-screen p {
+  margin: 0 0 0.9em;
+}
+
+.article-vfd .vfd-doc-screen a {
+  color: var(--screen-green);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.article-vfd .vfd-doc-screen a:hover {
+  color: #e4fff0;
+}
+
+.article-vfd .vfd-doc-screen a:focus-visible,
+.article-vfd .vfd-doc-table:focus-visible {
+  outline: 2px solid var(--screen-green);
+  outline-offset: 4px;
+}
+
+.article-vfd .vfd-doc-screen ul,
+.article-vfd .vfd-doc-screen ol {
+  margin: 0.5em 0 1em;
+  padding-left: 1.3em;
+}
+
+.article-vfd .vfd-doc-screen ul {
+  list-style: square;
+}
+
+.article-vfd .vfd-doc-screen ol {
+  list-style: decimal;
+}
+
+.article-vfd .vfd-doc-screen li {
+  padding-left: 0.2em;
+  margin-bottom: 0.25em;
+}
+
+.article-vfd .vfd-doc-table {
+  max-width: 100%;
+  margin: 1em 0;
+  overflow-x: auto;
+}
+
+.article-vfd .vfd-doc-table table {
+  width: 100%;
+  min-width: 36rem;
+  table-layout: fixed;
+  border-collapse: collapse;
+  text-shadow: none;
+}
+
+.article-vfd .vfd-doc-table :is(th, td) {
+  padding: 0.6em 0.75em;
+  border: 1px solid var(--screen-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article-vfd .vfd-doc-table th {
+  color: var(--screen-green);
+  background: #10251b;
+}
+
+.article-vfd .vfd-doc-screen hr {
+  height: 3px;
+  margin: 1.4em 0;
+  border: 0;
+  background: repeating-linear-gradient(
+    90deg, var(--screen-line) 0 6px, transparent 6px 9px
+  );
+}
+
+.article-vfd .vfd-doc-screen blockquote {
+  margin: 1em 0;
+  padding: 0.2em 0 0.2em 0.8em;
+  border-left: 2px solid var(--screen-line);
+}
+
+.article-vfd .vfd-doc-screen :is(pre, code) {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.77em;
+  color: var(--screen-green);
+}
+
+.article-vfd .vfd-doc-screen :not(pre) > code {
+  padding: 0.12em 0.28em;
+  background: #10251b;
+  border-radius: 2px;
+}
+
+.article-vfd .vfd-doc-screen pre {
+  margin: 1em 0;
+  padding: 16px;
+  background: #040a07;
+  border: 1px solid var(--screen-line);
+  overflow-x: auto;
+  white-space: pre;
+  text-shadow: none;
+}
+
+.article-vfd .vfd-doc-screen pre code {
+  font-size: inherit;
+}
+
+.article-vfd .vfd-doc-screen .katex-display {
+  max-width: 100%;
+  padding: 0.25em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-shadow: none;
+}
+
+.article-vfd .vfd-doc-screen .katex {
+  font-size: 1em;
+  overflow-wrap: normal;
+}
+
+.article-vfd .vfd-doc-media {
+  display: block;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1em auto;
+  padding: 6px;
+  background: #050b08;
+  border: 1px solid var(--screen-line);
+  border-radius: 2px;
+  overflow: hidden;
+  text-shadow: none;
+}
+
+.article-vfd .vfd-doc-media img {
+  display: block;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* A monochrome drawing is inverted, then tinted with the same green
+   as the text. White paper becomes black; dark lines become mint. */
+.article-vfd .vfd-doc-diagram {
+  width: 100%;
+  padding: 0;
+  isolation: isolate;
+  background: var(--screen-green);
+}
+
+.article-vfd .vfd-doc-diagram img {
+  width: 100%;
+  background: #fff;
+  filter: grayscale(1) invert(1);
+  mix-blend-mode: multiply;
+}
+
+.article-vfd .vfd-doc-logo {
+  float: left;
+  width: 112px;
+  max-width: 40%;
+  margin: 0.25em 1em 0.75em 0;
+}
+
+/* Position and skills layout. */
+.position-panel .position-vfd-display {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  justify-items: stretch;
+  gap: 20px;
+  padding: clamp(16px, 3vw, 24px);
+  text-align: left;
+}
+
+.position-panel .position-title {
+  margin: 0 0 8px;
+}
+
+.position-panel .position-description {
+  margin: 0;
+  color: inherit;
+}
+
+.position-panel .position-skills-section {
+  border-top: 1px solid var(--screen-line);
+  padding-top: 14px;
+  min-width: 0;
+}
+
+.position-panel .position-skills-label {
+  margin: 0 0 12px;
+}
+
+.position-panel .position-skills {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(min(100%, 105px), 1fr)
+  );
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.position-panel .position-skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-width: 0;
+  padding: 8px 4px;
+  text-align: center;
+  color: inherit;
+}
+
+.position-panel .position-skill .vfd-icon {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 4px #63ffb680);
+}
+
+.position-panel .position-skill span {
+  white-space: normal;
+}
+
+/* Project-detail header typography and repository link. */
+.project-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.card-sub-title {
+  font-size: 1.25 rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.project-description {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.project-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+}
+
+/* Website-inspiration image and explanatory text. */
+.inspiration-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  align-items: center;
+  gap: 24px;
+}
+
+.inspiration-image {
+  padding: 8px;
+  background: #171717;
+  border: 3px solid #454545;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.inspiration-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.inspiration-content {
+  color: #252525;
+}
+
+.inspiration-content h3 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.inspiration-subtitle {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.inspiration-content p {
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+/* Project-card columns adapt to tablet and phone widths. */
+@media (max-width: 1024px) {
+  .projects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@media (max-width: 640px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Keep job-grid overrides after breakpoints: auto-fit columns and equal-height cards. */
+.jobs-grid {
+  grid-template-columns:
+    repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  grid-auto-rows: 1fr;
+}
+
+.jobs-grid .project-card-link,
+.jobs-grid .project-card-link > section,
+.jobs-grid .project-display {
+  height: 100%;
 }
