@@ -1,7 +1,12 @@
 import ProjectCard from "./ProjectCard";
 import { projects } from "../lib/project";
+import { getProjectUpdates } from "../lib/projectUpdates";
 
 export default function ProjectsPanel() {
+  const orderedProjects = projects
+    .map((project) => ({ project, inactive: getProjectUpdates(project.slug).inactive }))
+    .sort((a, b) => Number(a.inactive) - Number(b.inactive));
+
   return (
     <section className="brushed-aluminum instrument-panel projects-panel">
 
@@ -10,7 +15,7 @@ export default function ProjectsPanel() {
       </h2>
 
            <div className="projects-grid jobs-grid">
-        {projects.map((project) => (
+        {orderedProjects.map(({ project }) => (
           <ProjectCard
             key={project.slug}
             project={project}

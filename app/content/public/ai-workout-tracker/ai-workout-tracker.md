@@ -86,3 +86,5 @@ These are transferable engineering skills and related domain experience. This ar
 ## Languages and tooling
 
 **TypeScript, HTML, SCSS, JavaScript, Swift, and Ruby**. TypeScript covers the application and functions; HTML and SCSS provide templates and styling; JavaScript appears in tooling and tests; Swift implements native iOS/watch code; Ruby supports CocoaPods configuration. 
+
+### NoProgressForNow

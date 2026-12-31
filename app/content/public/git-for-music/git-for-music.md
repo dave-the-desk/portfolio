@@ -577,3 +577,11 @@ That curve guides perceptual masking/quantization inside the encoder; it is not 
 The source includes timing/key metadata, generic operation names, tempo-ratio warning helpers, and characterization seams. Those alone do not establish a working automatic analyzer or correction worker. Current branch documents explicitly mark durable tempo analysis/correction and key analysis/pitch correction **Pending**.
 
 Therefore onset-envelope/autocorrelation beat detection, chroma/key-template correlation, semitone-to-frequency pitch shifting, beat-map warping, and pitch-preserving elastic stretching are not presented above as implemented features.
+
+## Updates
+
+### December 30, 2026
+
+I don't want to lable this project as done, as I do intend to still use it relatively soon. I still have plans to modify the organization, as I put allot of more logic stuff in the DAW component. This was also my first big project in react, so I definetly know allot of things I could've done better. I think I will aim for sometime in Januray 2027 to go through the app with codex and refactor some of the files and features for scalability.
+
+I read the book "Designing Data-Intensive Applications" by Martin Kleppmann while designing this application, but looking back to the file structure, there was allot more I could've done to seperate the interactive and application layer, though I think I did pretty good at seperating the Client and Server logic as a whole. 

@@ -38,3 +38,5 @@ Tho, a goal of mine was always to be up-to-date with the bank, so that the user 
 ## Project origin and source
 
 TypeScript implements the plugin and its embedded SQLite queries. JavaScript provides build and audit tooling, CSS styles the interface, and the checked SQL examples inspect existing views without writes.
+
+### NoProgressForNow

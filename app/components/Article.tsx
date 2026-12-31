@@ -38,6 +38,9 @@ export default async function Article({
           remarkPlugins={[remarkGfm, remarkMath]}
           rehypePlugins={[rehypeKatex]}
           components={{
+            h3: ({ children }) => children === "NoProgressForNow"
+              ? null
+              : <h3>{children}</h3>,
             table: ({ children }) => (
               <div
                 className="vfd-doc-table"

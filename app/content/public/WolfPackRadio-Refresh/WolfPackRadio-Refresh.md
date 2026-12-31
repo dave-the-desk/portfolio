@@ -47,3 +47,11 @@ There are also Node unit tests, disposable local WordPress runners, Playwright b
 ## Languages
 
 The source uses **TypeScript** (including TSX), **PHP**, **CSS**, **HTML**, **Shell**, and **YAML**. 
+
+## Updates
+
+### NoProgressForNow
+
+### December 30, 2026
+
+As of today, the people in charge of Web services at ASUN have still not updated wolfpackradio.org. The last I contacted them, they said everything was good on my end, and that they were so close to uplaoding it. But, that was around November 2026 ;(. Still have ope tho, my assumption would be about mid Janurary as to when we wil see something. Sadly, there is nothing I can do anymore, since I am no longer a student and therefore cannot work at WPR anymore. We'll see tho.

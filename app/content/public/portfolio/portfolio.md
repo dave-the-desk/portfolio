@@ -21,3 +21,9 @@ The Repository Languages panel fetches language statistics from GitHub and calcu
 ## Where it started
 
 I started the site in `PROJECTS/portWeb/portfolio/` using the Next.js starter, then built the portfolio layout, content system, and visual style around it. The repository keeps the original starter commit and its unused starter artwork as historical artifacts.
+
+## Updates
+
+### December 30, 2026
+
+Finished this website, this is never done, I plan to always update this thing with all new ideas, possible add music I wanna make soon. I'll also update this place with new projects and ideas and probably will also update the site as a whole if I think of anything.

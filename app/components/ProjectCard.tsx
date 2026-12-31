@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { VT323 } from "next/font/google";
 import ContentImage from "./ContentImage";
+import { getProjectUpdates } from "../lib/projectUpdates";
 
 const terminalFont = VT323({
   weight: "400",
@@ -20,6 +21,8 @@ export default function ProjectCard({
 }: {
   project: Project;
 }) {
+  const { lastUpdated, inactive } = getProjectUpdates(project.slug);
+
   return (
     <Link
       href={`/pages/projects/${project.slug}`}
@@ -45,6 +48,15 @@ export default function ProjectCard({
             {project.description}
           </p>
 
+          <p>
+            Last Updated {lastUpdated}
+          </p>
+          
+          {inactive && (
+            <p className="card-display-technologies">
+              <span>This project is not active.</span>
+            </p>
+          )}
           <div className="card-display-technologies">
             {project.technologies?.map((tech) => (
               <span key={tech}>{tech}</span>

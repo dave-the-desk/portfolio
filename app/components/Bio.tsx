@@ -39,9 +39,9 @@ export default function Bio() {
           <span>GitHub</span>
           <FaExternalLinkAlt aria-hidden="true" />
         </a>
-        <a href="mailto:david.v.riede@gmail.com">
+        <a>
           <FaEnvelope aria-hidden="true" />
-          <span>david.v.riede@gmail.com</span>
+          <span className="lowercase">david.v.riede@gmail.com</span>
         </a>
       </div>
     </section>
